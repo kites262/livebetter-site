@@ -1,5 +1,11 @@
-# Append this site block to your existing Caddyfile.
-r8.ink {
+# Public TLS ingress forwards directly to PipeRouter (127.0.0.1:40701);
+# the Caddy static site runs purely as a downstream backend of PipeRouter on 127.0.0.1:40704.
+coodex.top, r8.ink {
+    reverse_proxy 127.0.0.1:40701
+}
+
+http://127.0.0.1:40704 {
+    bind 127.0.0.1
     root * /srv/livebetter-site/current
     encode zstd gzip
     file_server
